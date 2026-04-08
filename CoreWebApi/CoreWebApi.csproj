@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Prevent the root SDK glob from picking up files in class-library / test subfolders.
+       DefaultItemExcludes runs before any item group, so VS won't add them as None items
+       and therefore won't render the directory nodes inside this project. -->
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);src\**;tests\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="*.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="16.1.1" />
+    <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.5" />
+    <PackageReference Include="NSwag.AspNetCore" Version="14.6.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="src\Domain\CoreWebApi.Domain.csproj" />
+    <ProjectReference Include="src\Application\CoreWebApi.Application.csproj" />
+    <ProjectReference Include="src\Infrastructure\CoreWebApi.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

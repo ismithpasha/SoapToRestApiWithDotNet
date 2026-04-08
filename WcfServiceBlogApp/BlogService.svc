@@ -1,0 +1,1 @@
+<%@ ServiceHost Language="C#" Debug="true" Service="WcfServiceBlogApp.Services.BlogService" CodeBehind="Services/BlogService.cs" %>
