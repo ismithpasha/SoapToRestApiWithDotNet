@@ -1,6 +1,5 @@
 using System.Security.Claims;
 using System.Text.Encodings.Web;
-using CoreWebApi.Infrastructure.Soap.Contracts;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -21,13 +20,9 @@ public class BlogApiFactory : WebApplicationFactory<Program>
     {
         builder.ConfigureServices(services =>
         {
-            // Replace the real SOAP channel factory and client with the mock
-            var descriptor = services.SingleOrDefault(
-                d => d.ServiceType == typeof(IBlogServiceContract));
-            if (descriptor is not null)
-                services.Remove(descriptor);
-
-            services.AddTransient<IBlogServiceContract, MockBlogServiceContract>();
+            // Use the real ChannelFactory<IBlogServiceContract> registered by
+            // ServiceCollectionExtensions (endpoint: http://localhost:49676/BlogService.svc).
+            // No IBlogServiceContract override needed here.
 
             // Replace JWT auth with a test scheme that reads scope from a custom header
             services.AddAuthentication(TestAuthHandler.SchemeName)

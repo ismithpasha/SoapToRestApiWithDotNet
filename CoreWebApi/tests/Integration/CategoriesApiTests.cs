@@ -22,8 +22,8 @@ public class CategoriesApiTests : IClassFixture<BlogApiFactory>
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var categories = await response.Content.ReadFromJsonAsync<List<CategoryDto>>();
         categories.Should().NotBeNull().And.HaveCountGreaterThan(0);
-        categories!.First().Name.Should().Be("Tech");
-        categories.First().Slug.Should().Be("tech");
+        categories!.First().Name.Should().NotBeEmpty();
+        categories.First().Slug.Should().NotBeEmpty();
     }
 
     [Fact]
